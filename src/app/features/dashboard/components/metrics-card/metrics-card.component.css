@@ -1,0 +1,32 @@
+.metric-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.metric-card__label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.metric-card__value {
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.metric-card--success {
+  border-left: 4px solid var(--success);
+}
+
+.metric-card--danger {
+  border-left: 4px solid var(--danger);
+}
+
+.metric-card--neutral {
+  border-left: 4px solid var(--primary);
+}

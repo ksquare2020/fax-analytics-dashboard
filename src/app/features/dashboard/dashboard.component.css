@@ -1,0 +1,146 @@
+.dashboard-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-header h1 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.dashboard-header__eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.dashboard-header__summary {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--text-muted);
+}
+
+.dashboard-header__stamp {
+  min-width: 180px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text-muted);
+}
+
+.dashboard-header__stamp strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--text);
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.dashboard-grid--metrics {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 1rem;
+}
+
+.dashboard-grid--content {
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+}
+
+.dashboard-status,
+.panel {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-status {
+  text-align: center;
+}
+
+.dashboard-status--error {
+  color: var(--danger);
+}
+
+.dashboard-status--warning {
+  color: #8a5a00;
+  background: #fff9eb;
+  border-color: #f2d39b;
+}
+
+.panel__header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.panel__header p {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.85rem 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid #e6edf5;
+  font-size: 0.95rem;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.panel__empty {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  border-radius: calc(var(--radius) - 6px);
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid--content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-page {
+    padding-inline: 0.85rem;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+  }
+
+  .dashboard-header__stamp {
+    width: 100%;
+  }
+}

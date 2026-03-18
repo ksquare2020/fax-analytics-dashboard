@@ -1,0 +1,6 @@
+<article [class]="cardClass()">
+  <span class="metric-card__label">{{ label() }}</span>
+  <strong class="metric-card__value">
+    {{ value() | number:'1.0-2' }}{{ suffix() }}
+  </strong>
+</article>

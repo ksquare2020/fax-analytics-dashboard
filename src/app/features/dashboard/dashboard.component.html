@@ -1,0 +1,76 @@
+@if (dashboardState$ | async; as state) {
+  <section class="dashboard-page">
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-header__eyebrow">Fax Operations</p>
+        <h1>Real-time document processing dashboard</h1>
+        <p class="dashboard-header__summary">
+          Operational data is consumed through backend metrics APIs only, with automatic refresh every 10 seconds.
+        </p>
+      </div>
+
+      @if (state.data?.metrics?.lastUpdated) {
+        <div class="dashboard-header__stamp">
+          Last updated
+          <strong>{{ state.data?.metrics?.lastUpdated | date:'mediumTime' }}</strong>
+        </div>
+      }
+    </header>
+
+    @if (state.loading) {
+      <section class="dashboard-status">Loading dashboard metrics...</section>
+    } @else if (state.data; as data) {
+      @if (state.error) {
+        <section class="dashboard-status dashboard-status--warning">{{ state.error }}</section>
+      }
+
+      <section class="dashboard-grid dashboard-grid--metrics">
+        <app-metrics-card label="Total faxes" [value]="data.metrics.totalFaxes"></app-metrics-card>
+        <app-metrics-card label="Success" [value]="data.metrics.successCount" tone="success"></app-metrics-card>
+        <app-metrics-card label="Failure" [value]="data.metrics.failureCount" tone="danger"></app-metrics-card>
+        <app-metrics-card
+          label="Avg. processing time"
+          [value]="data.metrics.avgProcessingTime"
+          suffix=" s"></app-metrics-card>
+      </section>
+
+      <section class="dashboard-grid dashboard-grid--content">
+        <app-charts title="Hourly throughput" [series]="data.trend"></app-charts>
+
+        <section class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Recent failures</h2>
+              <p>Shown only when the API includes failure detail records.</p>
+            </div>
+          </div>
+
+          @if (data.metrics.recentFailures?.length) {
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Reason</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let failure of data.metrics.recentFailures">
+                    <td>{{ failure.documentName }}</td>
+                    <td>{{ failure.reason }}</td>
+                    <td>{{ failure.failedAt | date:'shortTime' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="panel__empty">No recent failures were returned by the metrics API.</div>
+          }
+        </section>
+      </section>
+    } @else if (state.error) {
+      <section class="dashboard-status dashboard-status--error">{{ state.error }}</section>
+    }
+  </section>
+}
